@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué tipo de universitario/a será tu hijo/a? · UniSabana</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#00205B;min-height:100vh;overflow-x:hidden}
+.app{max-width:430px;margin:0 auto;min-height:100vh}
+.screen{display:none;flex-direction:column;min-height:100vh}
+.screen.active{display:flex;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.bg-blobs{position:fixed;top:0;left:50%;transform:translateX(-50%);width:430px;height:100vh;pointer-events:none;z-index:0;overflow:hidden}
+.bb{position:absolute;border-radius:50%;animation:bfloat 7s ease-in-out infinite}
+.bb1{width:140px;height:140px;background:#00387B;opacity:.7;top:-40px;left:-30px}
+.bb2{width:90px;height:90px;background:#004EA8;opacity:.5;top:60px;right:0;animation-delay:1.8s}
+.bb3{width:70px;height:70px;background:#00387B;opacity:.4;top:160px;left:180px;animation-delay:3.5s}
+.bb4{width:60px;height:60px;background:#004EA8;opacity:.35;bottom:200px;left:10px;animation-delay:2.2s}
+.bb5{width:110px;height:110px;background:#00387B;opacity:.5;bottom:80px;right:-20px;animation-delay:4.5s}
+@keyframes bfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* INTRO */
+#screen-intro{justify-content:center;align-items:center;text-align:center;padding:2.5rem 2rem;position:relative;z-index:1}
+.i-badge{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:40px;padding:6px 18px;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:1.5rem;display:inline-block}
+.i-emoji{font-size:4.5rem;margin-bottom:1rem;display:block;animation:ibounce 2.5s ease-in-out infinite}
+@keyframes ibounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.i-title{font-family:'Outfit',sans-serif;font-weight:900;font-size:2.2rem;color:#fff;line-height:1.05;margin-bottom:.8rem}
+.i-title em{color:#F5C518;font-style:normal}
+.i-sub{color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.65;margin-bottom:1.8rem;max-width:300px}
+.i-archetypes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2rem}
+.i-arch{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:5px 13px;font-size:12px;color:#fff}
+.btn-start{background:#F5C518;color:#00205B;font-family:'Outfit',sans-serif;font-weight:900;font-size:1.15rem;padding:1rem 2.8rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.25);transition:transform .15s}
+.btn-start:hover{transform:translateY(-2px)}
+.i-note{margin-top:1rem;font-size:11.5px;color:rgba(255,255,255,.35);letter-spacing:.5px}
+
+/* QUESTION */
+#screen-question{position:relative;z-index:1}
+.q-bar{padding:1.2rem 1.5rem .8rem;display:flex;align-items:center;gap:12px}
+.q-back{background:rgba(255,255,255,.12);border:none;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.q-back:hover{background:rgba(255,255,255,.22)}
+.q-prog-wrap{flex:1}
+.q-prog-info{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.5);margin-bottom:5px}
+.q-prog-track{height:7px;background:rgba(255,255,255,.15);border-radius:4px;overflow:hidden}
+.q-prog-fill{height:100%;border-radius:4px;background:#F5C518;transition:width .5s cubic-bezier(.68,-.55,.27,1.55)}
+.q-card{margin:.8rem 1.2rem;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 16px 50px rgba(0,0,0,.3)}
+.q-card-top{padding:1.5rem 1.4rem 1rem}
+.q-tag{display:inline-block;border-radius:30px;padding:4px 13px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.75rem}
+.q-big-emoji{font-size:3.2rem;display:block;margin-bottom:.75rem;line-height:1}
+.q-text{font-family:'Outfit',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.35;color:#00205B}
+.q-hint{font-size:.8rem;color:#888;margin-top:.45rem;font-style:italic}
+.q-choices{padding:.2rem 1rem 1.2rem}
+.c-btn{width:100%;text-align:left;background:#F0F4FA;border:2px solid transparent;border-radius:14px;padding:.82rem 1rem;margin-bottom:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.93rem;color:#00205B;font-weight:500;transition:all .18s;display:flex;align-items:center;gap:10px;line-height:1.35}
+.c-btn:hover{background:#dce8f7;border-color:#00387B;transform:translateX(3px)}
+.c-icon{font-size:1.4rem;flex-shrink:0;width:28px;text-align:center}
+
+/* FACT OVERLAY */
+.fact-overlay{position:fixed;inset:0;background:rgba(0,32,91,.97);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem;opacity:0;pointer-events:none;transition:opacity .25s;text-align:center}
+.fact-overlay.show{opacity:1;pointer-events:all}
+.fact-arch-emoji{font-size:3.5rem;margin-bottom:.4rem;animation:popIn .45s cubic-bezier(.68,-.55,.27,1.55)}
+.fact-arch-name{font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;margin-bottom:1.2rem;color:rgba(255,255,255,.6)}
+.fact-bubble{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:1.2rem 1.4rem;max-width:340px;margin-bottom:1.5rem;text-align:left}
+.fact-tag-row{display:flex;align-items:center;gap:6px;margin-bottom:.6rem}
+.fact-tag-icon{font-size:14px}
+.fact-tag-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.fact-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;color:#F5C518;margin-bottom:.5rem}
+.fact-text{font-size:.9rem;color:rgba(255,255,255,.85);line-height:1.65}
+.fact-btn{background:#F5C518;color:#00205B;font-family:'Outfit',sans-serif;font-weight:900;font-size:1rem;padding:.85rem 2.2rem;border-radius:50px;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .15s}
+.fact-btn:hover{transform:scale(1.03)}
+@keyframes popIn{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* RESULTS */
+#screen-results{position:relative;z-index:1;overflow-y:auto;padding-bottom:3rem}
+.r-top{background:linear-gradient(170deg,#00205B,#00387B);padding:1.5rem 1.5rem .5rem;text-align:center}
+.r-top-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.4rem}
+.r-top-title{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.1rem;color:rgba(255,255,255,.85);margin-bottom:1.2rem}
+.card-wrap{padding:1rem 1.5rem 1.5rem;display:flex;justify-content:center}
+.pcard{width:300px;border-radius:24px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:cardReveal .7s cubic-bezier(.34,1.56,.64,1) both;color:#fff}
+@keyframes cardReveal{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.pcard-shine{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2) 0%,transparent 50%,rgba(255,255,255,.07) 100%);pointer-events:none;z-index:10;border-radius:24px}
+.pcard-header{padding:1rem 1rem .6rem}
+.pcard-top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.pcard-arch-label{font-size:8px;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.8}
+.pcard-rating{font-family:'Outfit',sans-serif;font-weight:900;font-size:2.4rem;line-height:1}
+.pcard-name{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.3rem;line-height:1.15}
+.pcard-sub{font-size:.72rem;opacity:.75;margin-top:2px}
+.pcard-emoji-zone{text-align:center;font-size:5.5rem;padding:.3rem 0;animation:cardEmoji 3s ease-in-out infinite}
+@keyframes cardEmoji{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) scale(1.05)}}
+.pcard-divider{height:1.5px;background:rgba(255,255,255,.25);margin:0 1rem}
+.pcard-stats{padding:.9rem 1rem 1rem}
+.pcard-stats-title{font-size:8px;letter-spacing:2px;text-transform:uppercase;opacity:.65;font-weight:700;margin-bottom:.7rem}
+.stat-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.stat-name{font-size:10px;font-weight:700;text-transform:uppercase;min-width:82px;opacity:.9}
+.stat-bar-bg{flex:1;height:7px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:4px;transition:width 1.2s ease}
+.stat-val{font-family:'Outfit',sans-serif;font-weight:900;font-size:.85rem;min-width:20px;text-align:right}
+.pcard-footer{padding:.6rem 1rem .9rem;display:flex;justify-content:center}
+.pcard-logo{width:90px;filter:brightness(0) invert(1);opacity:.8}
+.r-section{padding:1rem 1.5rem 0}
+.r-sec-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;margin-bottom:.8rem}
+.r-desc-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:1.1rem 1.2rem;margin-bottom:.8rem}
+.r-desc-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:1rem;color:#F5C518;margin-bottom:.35rem}
+.r-desc-text{font-size:.88rem;color:rgba(255,255,255,.78);line-height:1.6}
+.r-mix-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.r-mix-chip{border-radius:30px;padding:5px 14px;font-size:11px;font-weight:700;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff}
+
+/* Tarjeta para llevar */
+.r-card-badge{background:rgba(245,197,24,.15);border:1.5px solid rgba(245,197,24,.4);border-radius:16px;padding:1rem 1.2rem;margin:0 1.5rem .8rem;text-align:center}
+.r-card-badge-title{font-family:'Outfit',sans-serif;font-weight:800;font-size:.9rem;color:#F5C518;margin-bottom:.3rem}
+.r-card-badge-text{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.5}
+
+.r-cta-wrap{padding:1.2rem 1.5rem}
+.r-cta{width:100%;background:#F5C518;border:none;color:#00205B;font-family:'Outfit',sans-serif;font-weight:900;font-size:1.05rem;padding:1rem;border-radius:50px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .15s;margin-bottom:10px}
+.r-cta:hover{transform:translateY(-2px)}
+.r-cta2{width:100%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-family:'Outfit',sans-serif;font-weight:700;font-size:.95rem;padding:.85rem;border-radius:50px;cursor:pointer}
+.r-footer{text-align:center;padding:.5rem;font-size:10.5px;color:rgba(255,255,255,.22);letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="bg-blobs"><div class="bb bb1"></div><div class="bb bb2"></div><div class="bb bb3"></div><div class="bb bb4"></div><div class="bb bb5"></div></div>
+<div class="app">
+
+<!-- INTRO -->
+<div class="screen active" id="screen-intro">
+  <img style="height:38px;filter:brightness(0) invert(1);opacity:.9;margin-bottom:1.5rem" src="https://www.unisabana.edu.co/sites/default/files/2025-10/logo-unisabana1.svg" alt="UniSabana">
+  <div class="i-badge">Para familias · UniSabana 2026</div>
+  <span class="i-emoji">👨‍👩‍👧</span>
+  <h1 class="i-title">¿Qué tipo de universitario/a <em>será</em> tu hijo/a?</h1>
+  <p class="i-sub">Responde 8 preguntas rápidas y descubre su arquetipo en La Sabana. Te llevas la tarjeta para dársela el primer día.</p>
+  <div class="i-archetypes">
+    <span class="i-arch">🎭 Alma Creativa</span><span class="i-arch">⚡ Competidor Nato</span>
+    <span class="i-arch">🔬 Eterno Aprendiz</span><span class="i-arch">🌍 Corazón que Transforma</span>
+    <span class="i-arch">🎙️ Conector Social</span><span class="i-arch">🧭 Gran Explorador</span>
+  </div>
+  <button class="btn-start" onclick="startTest()">Descubrir su arquetipo 🃏</button>
+  <p class="i-note">8 preguntas · 2 minutos · tarjeta para llevar</p>
+</div>
+
+<!-- QUESTION -->
+<div class="screen" id="screen-question">
+  <div class="q-bar">
+    <button class="q-back" onclick="goBack()">←</button>
+    <div class="q-prog-wrap">
+      <div class="q-prog-info"><span id="q-label">Pregunta 1 de 8</span><span id="q-pct">0%</span></div>
+      <div class="q-prog-track"><div class="q-prog-fill" id="q-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="q-card">
+    <div class="q-card-top">
+      <div class="q-tag" id="q-tag"></div>
+      <span class="q-big-emoji" id="q-emoji"></span>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-hint" id="q-hint"></div>
+    </div>
+    <div class="q-choices" id="q-choices"></div>
+  </div>
+</div>
+
+<!-- FACT OVERLAY -->
+<div class="fact-overlay" id="fact-overlay">
+  <div class="fact-arch-emoji" id="fo-emoji"></div>
+  <div class="fact-arch-name" id="fo-arch"></div>
+  <div class="fact-bubble">
+    <div class="fact-tag-row"><span class="fact-tag-icon" id="fo-ticon"></span><span class="fact-tag-lbl" id="fo-tlbl"></span></div>
+    <div class="fact-title" id="fo-title"></div>
+    <div class="fact-text" id="fo-text"></div>
+  </div>
+  <button class="fact-btn" onclick="hideFact()">Siguiente →</button>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="r-top">
+    <div class="r-top-label">El arquetipo de tu hijo/a</div>
+    <div class="r-top-title">Su tarjeta ha sido generada ✨</div>
+  </div>
+  <div class="card-wrap"><div class="pcard" id="pcard"></div></div>
+  <div class="r-card-badge">
+    <div class="r-card-badge-title">🎁 Llévate la tarjeta física</div>
+    <div class="r-card-badge-text">Pídela en el stand y dásela a tu hijo/a el primer día de universidad. Es su arquetipo en La Sabana.</div>
+  </div>
+  <div class="r-section">
+    <div class="r-sec-title">🧬 Su combinación de perfiles</div>
+    <div class="r-mix-chips" id="r-mix-chips"></div>
+    <div class="r-desc-card" id="r-desc-main"></div>
+  </div>
+  <div class="r-section">
+    <div class="r-sec-title">🏛️ Cómo La Sabana acompaña a tu hijo/a</div>
+    <div id="r-bee-cards"></div>
+  </div>
+  <div class="r-cta-wrap">
+    <button class="r-cta" onclick="window.open('https://www.unisabana.edu.co/experiencia-bienestar','_blank')">Conocer Bienestar UniSabana 🚀</button>
+    <button class="r-cta2" onclick="restart()">🔄 Volver a descubrir</button>
+  </div>
+  <div class="r-footer">#ExperienciaBienestar · Dirección de Bienestar y Experiencia del Estudiante</div>
+</div>
+</div>
+
+<script>
+const ARCHETYPES={
+  creativo:{name:'El Alma Creativa',emoji:'🎭',cardBg:'linear-gradient(145deg,#C0392B,#7B241C)',rating:87,sub:'Arte · Expresión · Cultura',
+    desc:'Tu hijo/a vive para crear. La expresión artística es su lenguaje natural y tiene el don de transformar cualquier espacio en un escenario.',
+    bee:'En La Sabana tu hijo/a puede inscribirse a cursos libres de música, teatro, danza y fotografía sin costo adicional. Grupos como el Coro, la Tuna, las Bandas y grupos de Danza lo/la esperan desde el primer semestre.',
+    beeName:'🎶 Desarrollo Cultural',
+    parent:'En La Sabana el arte no es un extra — es parte de la formación integral. Tu hijo/a encontrará un espacio donde su talento es reconocido y potenciado junto a personas con la misma pasión.'},
+  competitivo:{name:'El Competidor Nato',emoji:'⚡',cardBg:'linear-gradient(145deg,#1A6B3A,#0D3D1F)',rating:91,sub:'Deporte · Disciplina · Victoria',
+    desc:'Tu hijo/a nació para superarse. La disciplina es su rutina, la meta su obsesión y el esfuerzo su idioma. Le cuesta rendirse.',
+    bee:'La universidad tiene selecciones deportivas que compiten a nivel nacional, cursos libres para todos los niveles y Centro de Acondicionamiento Físico. Hay convenio con Smartfit y Academia OP10.',
+    beeName:'🏆 Desarrollo Deportivo',
+    parent:'El programa deportivo de La Sabana acompaña a tu hijo/a desde el nivel recreativo hasta la competencia nacional. No solo entrena el cuerpo — forma el carácter y la disciplina que se transfiere a toda la vida universitaria.'},
+  aprendiz:{name:'El Eterno Aprendiz',emoji:'🔬',cardBg:'linear-gradient(145deg,#6C3483,#3B1A5E)',rating:89,sub:'Conocimiento · Liderazgo · Impacto',
+    desc:'Tu hijo/a pregunta todo y aprende de todo. El conocimiento es su superpoder y nunca se conforma con la primera respuesta.',
+    bee:'El CREA ofrece asesoría psicopedagógica, grupos de estudio, talleres y calculadora de promedio. El PAT forma habilidades de liderazgo y vida profesional abiertas a todos desde el primer semestre.',
+    beeName:'📚 CREA y PAT',
+    parent:'El CREA acompaña el proceso académico de tu hijo/a durante toda la carrera — no solo en momentos de crisis. Es el apoyo que lo/la ayuda a rendir al máximo y a desarrollar los hábitos que necesita para triunfar.'},
+  solidario:{name:'El Corazón que Transforma',emoji:'🌍',cardBg:'linear-gradient(145deg,#117A65,#07483C)',rating:88,sub:'Propósito · Servicio · Comunidad',
+    desc:'Tu hijo/a no solo quiere vivir bien — quiere que todos vivan mejor. Tiene una sensibilidad especial hacia los demás y actúa en consecuencia.',
+    bee:'El área de Solidaridad coordina Misión Sabana, brigadas de voluntariado y programas de apoyo a estudiantes. Tu hijo/a puede participar desde el primer semestre sin experiencia previa.',
+    beeName:'🌱 Solidaridad',
+    parent:'En La Sabana el servicio a los demás es un valor central, no un discurso. Tu hijo/a encontrará una comunidad que comparte su forma de ver el mundo y programas concretos donde ese compromiso se convierte en impacto real.'},
+  conector:{name:'El Conector Social',emoji:'🎙️',cardBg:'linear-gradient(145deg,#00387B,#00205B)',rating:86,sub:'Red · Comunidad · Movimiento',
+    desc:'Donde tu hijo/a está, pasa algo. Tiene el don natural de conectar personas, ideas y oportunidades sin esfuerzo aparente.',
+    bee:'El Fondo de Estudiantes financia proyectos propuestos por los mismos estudiantes, cubriendo hasta el 50% del costo sin superar un salario mínimo. Sus ideas tienen respaldo institucional real.',
+    beeName:'💡 Fondo de Estudiantes',
+    parent:'Las actividades de Bienestar UniSabana son de los pocos espacios donde tu hijo/a puede crear vínculos con estudiantes de todas las carreras. Las conexiones que forme aquí pueden acompañarlo/a toda la vida profesional.'},
+  explorador:{name:'El Gran Explorador',emoji:'🧭',cardBg:'linear-gradient(145deg,#B7770D,#7D5200)',rating:84,sub:'Versatilidad · Curiosidad · Libertad',
+    desc:'Tu hijo/a no necesita un solo camino — necesita la libertad de explorar varios. Su mayor fortaleza es adaptarse y descubrir.',
+    bee:'Bienestar UniSabana tiene oferta en cinco áreas simultáneas: Cultura, Deportes, Académico, Salud y Solidaridad. No tiene que elegir una sola — puede probar todas y encontrar dónde vive mejor.',
+    beeName:'🌟 Toda la Experiencia DBEE',
+    parent:'La Sabana es el lugar ideal para quien aún está construyendo su identidad universitaria. Aquí tu hijo/a tiene la libertad de probar, equivocarse y descubrir — con una red de apoyo que lo/la sostiene en el proceso.'}
+};
+const STAT_LABELS={creativo:'Creatividad',competitivo:'Competencia',aprendiz:'Aprendizaje',solidario:'Solidaridad',conector:'Conexión',explorador:'Exploración'};
+
+const Q=[
+  {tag:'🌅 El primer día',emoji:'🎒',tc:'#00387B',tb:'#E3EEF9',
+   text:'¿Cómo crees que reaccionará tu hijo/a el primer día que entre a La Sabana?',
+   hint:'La respuesta que primero te imaginaste, esa 😊',c:[
+    {i:'🗺️',t:'Querrá recorrer todo el campus antes de ir a clase.',w:{explorador:3,aprendiz:1},f:{e:'🧭',a:'Gran Explorador',ti:'🏛️',tl:'El campus',tt:'Un campus para descubrir todo el semestre',tx:'Con más de 300 hectáreas en Chía, el campus de La Sabana tiene zonas deportivas, auditorios, jardines y espacios que la mayoría de estudiantes sigue descubriendo en tercer semestre.'}},
+    {i:'🤝',t:'Buscará conocer gente nueva desde el primer momento.',w:{conector:3,solidario:1},f:{e:'🎙️',a:'Conector Social',ti:'🤝',tl:'Comunidad',tt:'Bienestar conecta estudiantes desde la inducción',tx:'Las actividades de inducción y los grupos representativos son de los primeros espacios donde los estudiantes nuevos forman vínculos. Tu hijo/a no llegará solo/a.'}},
+    {i:'📚',t:'Preguntará cuándo es el primer parcial para prepararse.',w:{competitivo:3,aprendiz:1},f:{e:'📚',a:'Eterno Aprendiz',ti:'🎓',tl:'CREA',tt:'El CREA acompaña desde el primer semestre',tx:'El Centro de Recursos para el Éxito Académico tiene asesoría, grupos de estudio y talleres disponibles para todos los estudiantes desde que ingresan. El apoyo llega antes de que lo necesite.'}},
+    {i:'🎭',t:'Lo primero que buscará serán los grupos culturales o artísticos.',w:{creativo:3,conector:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎶',tl:'Cultura',tt:'Hay grupos representativos para casi todo',tx:'La Sabana tiene grupos de coro, tuna, danza, bandas de música y teatro. Se inscriben por convocatoria cada semestre y varios participan en eventos nacionales e internacionales.'}},
+    {i:'🌍',t:'Preguntará cómo puede involucrarse en algo que ayude a otros.',w:{solidario:3,explorador:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🌱',tl:'Solidaridad',tt:'Voluntariado desde el primer semestre',tx:'El área de Solidaridad coordina Misión Sabana y brigadas abiertas a todos. Tu hijo/a puede empezar a servir desde el primer semestre, sin experiencia previa.'}}
+  ]},
+  {tag:'⚡ Su energía',emoji:'🔋',tc:'#1A6B3A',tb:'#E8F5E9',
+   text:'¿Cómo crees que ocupará su tiempo libre durante la universidad?',
+   hint:'Piensa en cómo lo/la conoces hoy 💭',c:[
+    {i:'🎸',t:'Creando algo: música, arte, escritura, lo que sea.',w:{creativo:3,explorador:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎨',tl:'Cursos libres',tt:'Los cursos de Cultura en La Sabana son gratuitos',tx:'Los cursos de música, teatro, danza y fotografía están disponibles para todos los estudiantes sin costo adicional. Se inscriben cada semestre a través de la App UniSabana.'}},
+    {i:'⚽',t:'Entrenando o jugando algún deporte.',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'🏋️',tl:'Deportes',tt:'El CAF está disponible para todos los estudiantes',tx:'El Centro de Acondicionamiento Físico de La Sabana ofrece entrenamientos y equipos deportivos. Hay torneos internos, selecciones por disciplina y convenios con gimnasios externos.'}},
+    {i:'📖',t:'Leyendo o aprendiendo algo que le apasiona, aunque no sea del programa.',w:{aprendiz:3,explorador:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'💡',tl:'PAT',tt:'El PAT forma líderes más allá del aula',tx:'El Programa Aprendamos a Trabajar desarrolla liderazgo, trabajo en equipo y habilidades profesionales. Es el espacio donde tu hijo/a puede crecer más allá de lo académico.'}},
+    {i:'☕',t:'Organizando planes con amigos o compañeros.',w:{conector:3,solidario:1},f:{e:'🎙️',a:'Conector Social',ti:'💡',tl:'Fondo de Estudiantes',tt:'Sus ideas de proyecto tienen respaldo real',tx:'El Fondo de Estudiantes financia hasta el 50% de iniciativas propuestas por los mismos estudiantes. Si tu hijo/a tiene ideas para su comunidad, La Sabana las respalda económicamente.'}},
+    {i:'🌱',t:'Involucrándose en voluntariado o causas sociales.',w:{solidario:3,creativo:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🤲',tl:'Voluntariado',tt:'Misión Sabana sale a comunidades cada semestre',tx:'El programa de voluntariado organiza brigadas a comunidades vulnerables. Tu hijo/a puede unirse sin importar su carrera y construir experiencia de servicio real desde la U.'}}
+  ]},
+  {tag:'💬 Su forma de ser',emoji:'🗣️',tc:'#6C3483',tb:'#F3E5F5',
+   text:'Si tu hijo/a llegara a un grupo nuevo de personas, ¿cuál crees que sería?',
+   hint:'El primero que se te vino a la mente 🙃',c:[
+    {i:'🎤',t:'El/la que rompe el hielo y anima a todos.',w:{conector:3,creativo:1},f:{e:'🎙️',a:'Conector Social',ti:'🎉',tl:'Eventos',tt:'Bienestar organiza eventos para toda la comunidad',tx:'La Dirección de Bienestar coordina eventos culturales, deportivos y de comunidad durante todo el semestre, incluyendo el Open Campus, donde cualquiera puede participar.'}},
+    {i:'🧠',t:'El/la que hace las preguntas más profundas.',w:{aprendiz:3,explorador:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'📊',tl:'CREA virtual',tt:'El CREA tiene herramientas de apoyo disponibles 24/7',tx:'Además de tutorías presenciales, el CREA ofrece recursos virtuales: calculadora de promedio, herramientas de estudio y maratones académicas en época de parciales.'}},
+    {i:'🤗',t:'El/la que se asegura de que nadie se quede solo/a.',w:{solidario:3,conector:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'💙',tl:'Tu Línea Amiga',tt:'Acompañamiento emocional gratuito para tu hijo/a',tx:'Tu Línea Amiga ofrece atención psicológica presencial y virtual de lunes a viernes para todos los estudiantes. Porque el bienestar emocional también es responsabilidad de La Sabana.'}},
+    {i:'🏅',t:'El/la que propone el reto o la competencia.',w:{competitivo:3,conector:1},f:{e:'⚡',a:'Competidor Nato',ti:'🏆',tl:'Selecciones deportivas',tt:'Las selecciones representan a La Sabana a nivel nacional',tx:'La Sabana tiene selecciones en múltiples disciplinas con proceso de selección cada semestre. Si tu hijo/a quiere competir al más alto nivel, aquí tiene el espacio para hacerlo.'}},
+    {i:'🎨',t:'El/la que transforma cualquier momento en algo memorable.',w:{creativo:3,explorador:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎭',tl:'Grupos artísticos',tt:'Los grupos artísticos se presentan en escenarios reales',tx:'El Coro, la Tuna, las Bandas y los grupos de Danza participan en eventos institucionales, festivales y muestras externas. Algunos han representado a la universidad a nivel nacional.'}}
+  ]},
+  {tag:'🎯 Su motivación',emoji:'🚀',tc:'#A93226',tb:'#FDEDEC',
+   text:'¿Cuál crees que es la razón real por la que tu hijo/a quiere ir a la universidad?',
+   hint:'La respuesta honesta, no la del formulario 😏',c:[
+    {i:'✨',t:'Quiere encontrar su lugar y dejar una huella.',w:{creativo:2,solidario:2},f:{e:'🎭',a:'Alma Creativa',ti:'🎨',tl:'Formación integral',tt:'En La Sabana el arte es parte del perfil del egresado',tx:'La DBEE parte de una convicción: los estudiantes que desarrollan dimensiones artísticas tienen una formación más completa. Por eso la oferta de Cultura está pensada para todos.'}},
+    {i:'🏆',t:'Quiere destacarse y demostrar de lo que es capaz.',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'⚡',tl:'Deporte',tt:'El deporte en La Sabana forma hábitos para toda la vida',tx:'Más allá de los resultados deportivos, el programa busca que tu hijo/a adopte un estilo de vida activo y disciplinado que lo/la acompañe después de graduarse.'}},
+    {i:'🌍',t:'Quiere hacer algo que tenga un impacto en el mundo.',w:{solidario:3,explorador:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🌱',tl:'Solidaridad',tt:'El servicio en La Sabana tiene estructura y continuidad',tx:'El área de Solidaridad tiene programas organizados con seguimiento real a comunidades. Tu hijo/a puede ver el impacto de su trabajo a lo largo del tiempo, no solo en acciones puntuales.'}},
+    {i:'🧩',t:'Tiene una pasión intelectual que quiere profundizar.',w:{aprendiz:3,creativo:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'📚',tl:'CREA',tt:'El CREA acompaña todo el proceso académico',tx:'La asesoría del CREA no es solo para cuando las cosas van mal — también ayuda a tu hijo/a a mejorar métodos de estudio y prepararse para los retos más exigentes de la carrera.'}},
+    {i:'🎙️',t:'Le emociona conocer gente y construir su red.',w:{conector:3,solidario:1},f:{e:'🎙️',a:'Conector Social',ti:'💡',tl:'Comunidad',tt:'Bienestar une a estudiantes de todas las facultades',tx:'Las actividades de Bienestar son de los pocos espacios donde estudiantes de todas las carreras comparten. Las conexiones que forme tu hijo/a aquí pueden acompañarlo/a toda la vida.'}}
+  ]},
+  {tag:'🏅 Su fortaleza',emoji:'💪',tc:'#00387B',tb:'#E3EEF9',
+   text:'¿Con cuál frase describirías mejor a tu hijo/a hoy?',
+   hint:'La que más te resonó al leerla 👇',c:[
+    {i:'🎨',t:'"Siempre está creando o inventando algo nuevo."',w:{creativo:3,explorador:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎨',tl:'Concursos',tt:'La Sabana tiene concursos artísticos durante el año',tx:'El Concurso de Narrativas y otros espacios de creación artística son oportunidades para que tu hijo/a muestre su trabajo más allá del salón de clases.'}},
+    {i:'⚡',t:'"No para hasta lograr lo que se propone."',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'💪',tl:'Alto rendimiento',tt:'La Sabana apoya deportistas de todos los niveles',tx:'El programa deportivo tiene opciones desde principiantes hasta competencia nacional. Las selecciones tienen procesos de entrenamiento serio, y los cursos libres son el punto de entrada.'}},
+    {i:'🔬',t:'"Hace preguntas que a nadie más se le ocurren."',w:{aprendiz:3,creativo:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'📖',tl:'Grupos de estudio',tt:'El CREA facilita grupos de estudio entre pares',tx:'Los grupos de estudio del CREA conectan a estudiantes que se apoyan mutuamente. Tu hijo/a no solo recibirá ayuda — también podrá ser el/la que guíe a otros.'}},
+    {i:'🌍',t:'"Siempre piensa en los demás antes que en él/ella."',w:{solidario:3,conector:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'💙',tl:'Salud mental',tt:'La salud mental es una prioridad en La Sabana',tx:'El área de Prevención y Salud desarrolla campañas de bienestar emocional durante el año. El objetivo es que tu hijo/a pida ayuda antes de llegar a una crisis — no después.'}},
+    {i:'🧭',t:'"Se adapta a todo y aprende de cada experiencia."',w:{explorador:3,conector:1},f:{e:'🧭',a:'Gran Explorador',ti:'🌟',tl:'Bienestar integral',tt:'En La Sabana tu hijo/a puede participar en todo a la vez',tx:'No hay restricción para participar en cultura, deporte, voluntariado y CREA al mismo tiempo. Bienestar está diseñado para que cada estudiante construya su propia experiencia.'}}
+  ]},
+  {tag:'💭 Su preocupación',emoji:'🌙',tc:'#6C3483',tb:'#F3E5F5',
+   text:'¿Qué crees que más le preocupa a tu hijo/a de este paso a la universidad?',
+   hint:'Lo que seguramente no te dijo pero sabes que siente 🤍',c:[
+    {i:'📉',t:'No rendir bien académicamente y decepcionar.',w:{aprendiz:3,competitivo:1},f:{e:'📚',a:'Eterno Aprendiz',ti:'🎓',tl:'CREA',tt:'El CREA acompaña antes de que llegue la crisis',tx:'Muchos estudiantes sienten esa presión al entrar. El CREA tiene herramientas para que tu hijo/a llegue con los hábitos correctos desde el principio, no cuando ya está en apuros.'}},
+    {i:'🤝',t:'No encajar o no encontrar su grupo.',w:{conector:3,solidario:1},f:{e:'🎙️',a:'Conector Social',ti:'🤝',tl:'Comunidad',tt:'La DBEE facilita la conexión desde el primer día',tx:'Las inducciones, los grupos representativos y las actividades de Bienestar están diseñadas para que ningún estudiante se quede sin comunidad. El equipo está pendiente desde que llega.'}},
+    {i:'🎭',t:'Perder espacios para lo que le apasiona fuera de las materias.',w:{creativo:3,explorador:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎶',tl:'Cultura',tt:'Los cursos libres protegen lo que tu hijo/a ama',tx:'Los cursos libres de música, teatro, danza y fotografía existen precisamente para que tu hijo/a no tenga que sacrificar su pasión por los créditos académicos. Son parte del modelo.'}},
+    {i:'💪',t:'No estar a la altura de los demás.',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'💪',tl:'Acompañamiento',tt:'En La Sabana nadie entra solo al ruedo',tx:'La DBEE acompaña a los estudiantes desde el primer semestre con recursos académicos, deportivos y emocionales. Estar a la altura no es solo talento — es tener el apoyo correcto.'}},
+    {i:'🌱',t:'Alejarse de sus valores o perder su propósito.',w:{solidario:3,explorador:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🌱',tl:'Solidaridad',tt:'La Sabana refuerza el propósito de servir',tx:'El servicio a los demás es un valor central en La Sabana, no un complemento. Tu hijo/a encontrará aquí una comunidad que comparte y refuerza ese compromiso.'}}
+  ]},
+  {tag:'🌟 Su sueño',emoji:'🔭',tc:'#A93226',tb:'#FDEDEC',
+   text:'¿Cómo imaginas a tu hijo/a al terminar la universidad?',
+   hint:'Tu imagen ideal, sin filtros 💫',c:[
+    {i:'🌟',t:'Habiendo creado algo propio que lo/la represente.',w:{creativo:3,conector:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎨',tl:'Formación integral',tt:'El arte forma parte del perfil del egresado en La Sabana',tx:'Los estudiantes que desarrollan dimensiones artísticas tienen una formación más completa y diferenciada. Por eso la oferta de Cultura está pensada para todos, no solo para artistas.'}},
+    {i:'🥇',t:'Con una trayectoria de logros que hablen por él/ella.',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'🏆',tl:'Deporte y vida',tt:'La disciplina deportiva se transfiere a toda la vida',tx:'El programa deportivo busca que tu hijo/a adopte hábitos de alta exigencia que lo acompañen después de graduarse. Ganar es un resultado — la mentalidad es el verdadero logro.'}},
+    {i:'🧠',t:'Con una mente más crítica y una curiosidad más grande.',w:{aprendiz:3,explorador:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'💡',tl:'CREA y PAT',tt:'CREA y PAT acompañan toda la carrera universitaria',tx:'Ambos programas están disponibles durante todos los semestres. Son de largo aliento, pensados para crecer con tu hijo/a desde que entra hasta que se gradúa.'}},
+    {i:'💙',t:'Habiendo cambiado algo en la vida de otras personas.',w:{solidario:3,conector:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🌱',tl:'Solidaridad',tt:'La solidaridad es un valor fundacional de La Sabana',tx:'La Universidad de La Sabana tiene una identidad donde el servicio a los demás es un valor central. El área de Solidaridad es la expresión práctica de ese compromiso.'}},
+    {i:'🌐',t:'Con claridad sobre quién es y a dónde quiere ir.',w:{explorador:3,conector:1},f:{e:'🧭',a:'Gran Explorador',ti:'🌐',tl:'Experiencia integral',tt:'Bienestar ayuda a tu hijo/a a construir su identidad',tx:'No hay un camino único en Bienestar UniSabana. Cada estudiante puede armar su propia experiencia combinando cultura, deporte, voluntariado, liderazgo y apoyo académico.'}}
+  ]},
+  {tag:'🎓 Tu deseo',emoji:'❤️',tc:'#00387B',tb:'#E3EEF9',
+   text:'Como padre o madre, ¿qué es lo que más quisieras que La Sabana le diera a tu hijo/a?',
+   hint:'La última. La más importante 🙏',c:[
+    {i:'🎨',t:'Un espacio donde su talento sea reconocido y potenciado.',w:{creativo:3,explorador:1},f:{e:'🎭',a:'Alma Creativa',ti:'🎶',tl:'Cultura',tt:'En La Sabana el talento artístico tiene escenario',tx:'Los grupos representativos y los cursos libres dan a tu hijo/a la posibilidad de desarrollar su talento frente a una audiencia real, no solo como pasatiempo.'}},
+    {i:'💪',t:'Retos que lo/la hagan crecer y forjar su carácter.',w:{competitivo:3,aprendiz:1},f:{e:'⚡',a:'Competidor Nato',ti:'🏆',tl:'Deporte',tt:'El deporte en La Sabana forma carácter, no solo atletas',tx:'El programa deportivo está diseñado para que cada estudiante encuentre su nivel y se supere desde ahí. La exigencia es una herramienta de formación, no un filtro.'}},
+    {i:'📚',t:'Las herramientas para rendir bien y no perderse en el camino.',w:{aprendiz:3,solidario:1},f:{e:'🔬',a:'Eterno Aprendiz',ti:'📚',tl:'CREA',tt:'El CREA previene las crisis antes de que lleguen',tx:'El acompañamiento del CREA no espera a que tu hijo/a esté en apuros. Los talleres de hábitos, la asesoría y los grupos de estudio están disponibles desde el primer semestre.'}},
+    {i:'🤝',t:'Una comunidad donde sienta que pertenece y que importa.',w:{conector:3,solidario:1},f:{e:'🎙️',a:'Conector Social',ti:'🤝',tl:'Comunidad',tt:'La DBEE construye comunidad activamente',tx:'Bienestar UniSabana no espera a que los estudiantes se acerquen — los busca. Las inducciones, los grupos y los eventos están diseñados para que nadie se quede por fuera.'}},
+    {i:'🌱',t:'Valores sólidos y el hábito de pensar en los demás.',w:{solidario:3,explorador:1},f:{e:'🌍',a:'Corazón que Transforma',ti:'🌱',tl:'Solidaridad',tt:'Los valores de servicio se viven en La Sabana',tx:'La Solidaridad en La Sabana no es un curso ni una materia — es una práctica cotidiana con programas organizados que acompañan a tu hijo/a durante toda la carrera.'}}
+  ]}
+];
+
+let cur=0,ans=[],sc={creativo:0,competitivo:0,aprendiz:0,solidario:0,conector:0,explorador:0},fcb=null;
+
+function startTest(){
+  document.getElementById('screen-intro').classList.remove('active');
+  document.getElementById('screen-question').classList.add('active');
+  cur=0;ans=[];Object.keys(sc).forEach(k=>sc[k]=0);renderQ();
+}
+function renderQ(){
+  const q=Q[cur];
+  const tag=document.getElementById('q-tag');
+  tag.textContent=q.tag;tag.style.background=q.tb;tag.style.color=q.tc;
+  document.getElementById('q-emoji').textContent=q.emoji;
+  document.getElementById('q-text').textContent=q.text;
+  document.getElementById('q-hint').textContent=q.hint;
+  document.getElementById('q-label').textContent='Pregunta '+(cur+1)+' de '+Q.length;
+  const pct=Math.round((cur/Q.length)*100);
+  document.getElementById('q-pct').textContent=pct+'%';
+  document.getElementById('q-fill').style.width=pct+'%';
+  const box=document.getElementById('q-choices');box.innerHTML='';
+  q.c.forEach(c=>{
+    const btn=document.createElement('button');btn.className='c-btn';
+    btn.innerHTML=`<span class="c-icon">${c.i}</span><span>${c.t}</span>`;
+    btn.onclick=()=>pick(c);box.appendChild(btn);
+  });
+}
+function pick(c){
+  Object.entries(c.w).forEach(([k,v])=>{sc[k]=(sc[k]||0)+v;});
+  ans[cur]=c;
+  const f=c.f;
+  document.getElementById('fo-emoji').textContent=f.e;
+  document.getElementById('fo-arch').textContent=f.a;
+  document.getElementById('fo-ticon').textContent=f.ti;
+  document.getElementById('fo-tlbl').textContent=f.tl;
+  document.getElementById('fo-title').textContent=f.tt;
+  document.getElementById('fo-text').textContent=f.tx;
+  fcb=()=>{if(cur<Q.length-1){cur++;renderQ();}else buildResults();};
+  document.getElementById('fact-overlay').classList.add('show');
+}
+function hideFact(){document.getElementById('fact-overlay').classList.remove('show');setTimeout(()=>{if(fcb)fcb();},280);}
+function goBack(){
+  if(cur>0){const p=ans[cur-1];if(p)Object.entries(p.w).forEach(([k,v])=>{sc[k]-=v;});ans[cur-1]=null;cur--;renderQ();}
+  else{document.getElementById('screen-question').classList.remove('active');document.getElementById('screen-intro').classList.add('active');}
+}
+function buildResults(){
+  document.getElementById('screen-question').classList.remove('active');
+  const rs=document.getElementById('screen-results');rs.classList.add('active');rs.scrollTop=0;
+  const sorted=Object.entries(sc).sort((a,b)=>b[1]-a[1]);
+  const arch=ARCHETYPES[sorted[0][0]];
+  const total=Object.values(sc).reduce((a,b)=>a+b,0)||1;
+  const maxS=sorted[0][1]||1;
+  const card=document.getElementById('pcard');card.innerHTML='';
+  card.style.background=arch.cardBg;
+  const statsHTML=Object.entries(STAT_LABELS).map(([k,label])=>{
+    const raw=sc[k]||0;const pct=Math.min(100,Math.round((raw/maxS)*100));const display=Math.min(99,Math.round(50+(pct*.49)));
+    return `<div class="stat-row"><div class="stat-name">${label}</div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%;background:rgba(255,255,255,.85)"></div></div><div class="stat-val">${display}</div></div>`;
+  }).join('');
+  card.innerHTML=`<div class="pcard-shine"></div>
+    <div class="pcard-header"><div class="pcard-top-row">
+      <div><div class="pcard-arch-label">${arch.sub}</div><div class="pcard-name">${arch.name}</div><div class="pcard-sub">Tu hijo/a en La Sabana</div></div>
+      <div class="pcard-rating">${arch.rating}</div>
+    </div></div>
+    <div class="pcard-emoji-zone">${arch.emoji}</div>
+    <div class="pcard-divider"></div>
+    <div class="pcard-stats"><div class="pcard-stats-title">PERFIL UNIVERSITARIO</div>${statsHTML}</div>
+    <div class="pcard-footer"><img class="pcard-logo" src="https://www.unisabana.edu.co/sites/default/files/2025-10/logo-unisabana1.svg" alt="UniSabana"></div>`;
+
+  const chips=document.getElementById('r-mix-chips');chips.innerHTML='';
+  sorted.slice(0,3).forEach(([id,s])=>{
+    const a=ARCHETYPES[id];const pct=Math.round((s/total)*100);
+    const chip=document.createElement('div');chip.className='r-mix-chip';
+    chip.textContent=`${a.emoji} ${a.name.replace('El ','').replace('La ','')} ${pct}%`;
+    chips.appendChild(chip);
+  });
+
+  document.getElementById('r-desc-main').innerHTML=`<div class="r-desc-title">${arch.emoji} ${arch.name}</div><div class="r-desc-text">${arch.desc}</div>`;
+
+  const beeDiv=document.getElementById('r-bee-cards');beeDiv.innerHTML='';
+  sorted.slice(0,2).forEach(([id])=>{
+    const a=ARCHETYPES[id];const d=document.createElement('div');d.className='r-desc-card';
+    d.style.borderLeft='3px solid #F5C518';
+    d.innerHTML=`<div class="r-desc-title">${a.beeName}</div><div class="r-desc-text">${a.parent}</div>`;
+    beeDiv.appendChild(d);
+  });
+}
+function restart(){
+  document.getElementById('screen-results').classList.remove('active');
+  document.getElementById('screen-intro').classList.add('active');
+  Object.keys(sc).forEach(k=>sc[k]=0);cur=0;ans=[];
+}
+</script>
+</body>
+</html>
